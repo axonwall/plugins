@@ -49,6 +49,58 @@
       "author": "Axonwall Core",
       "category": "extension",
       "cliBinaries": [
+        "postconf",
+        "rspamadm"
+      ],
+      "defaultEnabled": false,
+      "dependencies": [],
+      "description": "Enterprise SMTP relay and anti-spam filtering gateway powered by Postfix, Rspamd, and Redis.",
+      "id": "mail-gateway",
+      "menuEntry": {
+        "icon": "Mail",
+        "path": "/services/mail-gateway",
+        "title": "Mail Gateway"
+      },
+      "name": "Postfix + Rspamd Mail Gateway",
+      "packages": {
+        "alpine": [
+          "postfix",
+          "rspamd",
+          "redis"
+        ],
+        "arch": [
+          "postfix",
+          "rspamd",
+          "redis"
+        ],
+        "debian": [
+          "postfix",
+          "rspamd",
+          "redis-server"
+        ]
+      },
+      "privileges": [
+        "services.mail",
+        "firewall.rules"
+      ],
+      "source": {
+        "official": true,
+        "ref": "7c8f3398ef9a75149aca190d1c6e2e243884b283ae7b3723feec5e76798135c4",
+        "repo": "axonwall/plugins",
+        "url": "https://github.com/axonwall/plugins",
+        "verification": {}
+      },
+      "systemdUnits": [
+        "postfix",
+        "rspamd",
+        "redis-server"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "author": "Axonwall Core",
+      "category": "extension",
+      "cliBinaries": [
         "in.tftpd"
       ],
       "defaultEnabled": false,
