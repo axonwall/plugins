@@ -92,6 +92,22 @@ per-repo. This repo's tooling is source-agnostic — no hardcoded
 one — so a custom repo can copy the template and pass validation with
 zero edits to the tooling.
 
+## Building your own plugin repo
+
+Want to write plugins without forking this repo? Start from the worked
+example: [axonwall/example_plugins](https://github.com/axonwall/example_plugins)
+— a complete custom plugin repo with one real demo plugin
+(`example-hello`), its catalog, schema, validator, and CI.
+
+- [Authoring guide](https://github.com/axonwall/example_plugins/blob/main/docs/adding-a-custom-plugin-repo.md) — how to structure a custom plugin repo, the manifest fields, signing and trust, validation, update tracking, and offline.
+- [SPEC.md](https://github.com/axonwall/example_plugins/blob/main/SPEC.md) — the normative specification of the custom plugin repo format.
+- [docs/plugin-contract.md](docs/plugin-contract.md) — the plugin interface contract this repo's plugins satisfy.
+
+Note: the appliance-side registration facility (DesiredState
+`pluginRepos[]`, console UI, daemon polling) is designed but not yet
+built — these docs describe repo-authoring, which is what you can do
+today.
+
 ## Proposing a plugin
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). In short: scaffold it with
