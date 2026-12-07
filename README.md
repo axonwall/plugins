@@ -26,10 +26,10 @@ The contract was extracted in Batch 0 (monorepo PR
 merged 2026-12-07): a source-agnostic nft hook registry replaces the
 static plugin-compiler imports, a Go manifest reader builds
 `PluginDefinition` values from `plugin.json`, and a CI drift gate
-asserts the TypeScript manifest and the Go definition agree. No plugin
-has moved yet — Batch 1 moves the "nft four" end to end
-(`reverse-proxy-waf`, `caching-proxy`, `netboot-pxe`, `mail-gateway`),
-one PR per plugin, then deletes the literals.
+asserts the TypeScript manifest and the Go definition agree. Batch 1
+moved the "nft four" end to end (`reverse-proxy-waf`,
+`caching-proxy`, `netboot-pxe`, `mail-gateway`), one PR per plugin —
+they now live in this repo under `plugins/`.
 
 ## Layout
 
