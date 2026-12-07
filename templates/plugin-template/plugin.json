@@ -1,0 +1,1 @@
+{"author":"Axonwall Community","binDirs":[],"binaries":[],"category":"extension","cliBinaries":[],"defaultEnabled":false,"dependencies":[],"description":"An example plugin. Replace this description with what the plugin does.","env":{},"id":"example-plugin","name":"Example Plugin","packages":{"alpine":[],"arch":[],"debian":[]},"privileges":[],"systemdUnits":[],"version":"0.1.0"}
