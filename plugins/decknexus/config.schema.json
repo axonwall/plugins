@@ -68,7 +68,7 @@
     "groupCreationPolicy": {
       "type": "string",
       "enum": ["admins", "delegated", "disabled"],
-      "default": "admins"
+      "default": "disabled"
     },
     "maxDevicesPerUser": {
       "type": "integer",

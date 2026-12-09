@@ -134,7 +134,7 @@ export const decknexusHook: NftPluginHook = {
       `DECKNEXUS_ALLOW_PASSWORD_CHANGE=${cfg.allowPasswordChange === true ? 'true' : 'false'}`,
       `DECKNEXUS_ALLOW_SSH_KEY_MANAGEMENT=${cfg.allowSshKeyManagement === true ? 'true' : 'false'}`,
       `DECKNEXUS_ALLOW_DEVICE_REGISTRATION=${cfg.allowDeviceRegistration === false ? 'false' : 'true'}`,
-      `DECKNEXUS_GROUP_CREATION_POLICY=${cfg.groupCreationPolicy || 'admins'}`,
+      `DECKNEXUS_GROUP_CREATION_POLICY=${cfg.groupCreationPolicy || 'disabled'}`,
       `DECKNEXUS_MAX_DEVICES_PER_USER=${cfg.maxDevicesPerUser ?? 10}`,
       'DECKNEXUS_GROUP_RULES_PATH=/var/lib/decknexus/group-rules.json',
       'DECKNEXUS_DEVICE_STATE_PATH=/var/lib/decknexus/device-quarantine.json',
