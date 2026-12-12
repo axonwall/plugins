@@ -61,6 +61,8 @@ compiler and the console), so the reader accepts and ignores them.
 | `author` | string | no (default `Axonwall Community`) | |
 | `defaultEnabled` | boolean | no | Whether the plugin is enabled by default on a fresh appliance. |
 | `dependencies` | string[] | no (default `[]`) | Plugin ids this plugin depends on. Every entry must resolve to an id in this catalog or a monorepo core id (`core-firewall`, `core-nas`, `core-k3s`, `core-virt`, `core-vigilante`); anything else fails validation with the id named. |
+| `provides` | string[] | no (default `[]`) | Capability names this plugin provides (e.g. `directory`, `dns-authority`, `kerberos`, `mail`); each entry matches `^[a-z0-9-]+$` and entries are unique. Multiple plugins may provide the same capability — lightweight and enterprise tiers of one capability row. Declarative only: the DesiredState backend enum selects the active provider; `provides` makes that selection legible and validatable. |
+| `conflicts` | string[] | no (default `[]`) | Plugin ids this plugin cannot run alongside (e.g. `freeipa` conflicts with `directory-ldap`); each entry matches `^[a-z0-9-]+$`, entries are unique, and a plugin must not conflict with itself. Entries need not resolve in this catalog — the conflicting plugin may live in the monorepo or another repo. |
 | `systemdUnits` | string[] | no (default `[]`) | systemd unit names the daemon enables for this plugin. |
 | `privileges` | string[] | no (default `[]`) | Declared privileges. Declarative today, not enforced by any sandbox (see §7). |
 | `ldapIntegration` | object | no | See §8. `serviceAccountCn` is required when present; groups need `cn`, `gidNumber` 1000–65535, `role` admin/operator/readonly/vigil. |
@@ -72,6 +74,21 @@ compiler and the console), so the reader accepts and ignores them.
 | `source` | object | no | Provenance — see §9. Stamped authoritatively by the root the manifest is read from. |
 | `nftHooks` | array of `{ table, chain, priority }` | no | TS-side only, declarative metadata: which nft table/chain/priority this plugin's rules belong to. The nft compiler uses the plugin's hook functions (§3), not this field — it documents where the rules go and is what the console displays. |
 | `menuEntry` | `{ title, path, icon? }` | no | TS-side only (console sidebar/menu entry). |
+
+### Capability selection (`provides` / `conflicts`)
+
+Two-tier capabilities (directory, DNS authority, mail, …) are selected
+by DesiredState backend enums plus cross-field validation in the
+monorepo; the manifest fields exist so the selection is declarative
+and console-visible instead of hardcoded id checks ("FreeIPA provides
+Directory; directory-ldap is shadowed in super mode"). The fields do
+not by themselves select or exclude anything — enforcement is the
+monorepo's DesiredState validation and daemon provider selection.
+Adding them here is a contract change: the monorepo TS
+`PluginManifestSchema`, the Go manifest reader
+(`DisallowUnknownFields` — it must accept the fields or every manifest
+carrying them fails to load), the generated manifest embedding, and
+the drift gate must all learn the fields in the same program step.
 
 ### Bundled binaries (`binaries[]`)
 

@@ -124,12 +124,62 @@
       "author": "Axonwall Core",
       "category": "extension",
       "cliBinaries": [
-        "postconf",
-        "rspamadm"
+        "named"
       ],
       "defaultEnabled": false,
       "dependencies": [],
-      "description": "Enterprise SMTP relay and anti-spam filtering gateway powered by Postfix, Rspamd, and Redis.",
+      "description": "Authoritative-only BIND9 DNS for internal zones on a side port (5354), with Kea D2 dynamic updates for DHCP hostnames. Unbound stays the client-facing resolver and forwards internal zones here.",
+      "id": "dns-authority",
+      "menuEntry": {
+        "icon": "Network",
+        "path": "/services/dns-authority",
+        "title": "DNS Authority"
+      },
+      "name": "BIND9 Authoritative DNS",
+      "packages": {
+        "alpine": [
+          "bind",
+          "kea"
+        ],
+        "arch": [
+          "bind",
+          "kea"
+        ],
+        "debian": [
+          "bind9",
+          "kea-dhcp-ddns-server"
+        ]
+      },
+      "privileges": [
+        "services.dns",
+        "firewall.rules"
+      ],
+      "provides": [
+        "dns-authority"
+      ],
+      "source": {
+        "official": true,
+        "repo": "axonwall/plugins",
+        "url": "https://github.com/axonwall/plugins",
+        "verification": {}
+      },
+      "systemdUnits": [
+        "bind9",
+        "kea-dhcp-ddns-server"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "author": "Axonwall Core",
+      "category": "extension",
+      "cliBinaries": [
+        "postconf",
+        "rspamadm",
+        "doveconf"
+      ],
+      "defaultEnabled": false,
+      "dependencies": [],
+      "description": "SMTP relay, anti-spam filtering, authenticated submission, and DKIM signing gateway powered by Postfix, Rspamd, Redis, and auth-only Dovecot. No mailboxes; stays the edge MX filter in the enterprise tier.",
       "id": "mail-gateway",
       "menuEntry": {
         "icon": "Mail",
@@ -141,22 +191,28 @@
         "alpine": [
           "postfix",
           "rspamd",
-          "redis"
+          "redis",
+          "dovecot"
         ],
         "arch": [
           "postfix",
           "rspamd",
-          "redis"
+          "redis",
+          "dovecot"
         ],
         "debian": [
           "postfix",
           "rspamd",
-          "redis-server"
+          "redis-server",
+          "dovecot-core"
         ]
       },
       "privileges": [
         "services.mail",
         "firewall.rules"
+      ],
+      "provides": [
+        "mail"
       ],
       "source": {
         "official": true,
@@ -168,9 +224,10 @@
       "systemdUnits": [
         "postfix",
         "rspamd",
-        "redis-server"
+        "redis-server",
+        "dovecot"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "author": "Axonwall Core",

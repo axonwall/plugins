@@ -163,4 +163,32 @@ describe('validateManifest', () => {
     const errors = validateManifest(baseManifest({ env: { 'not-a-key': 'x' } }), 'test');
     assert.ok(errors.some((e) => e.includes('env key')));
   });
+
+  it('accepts provides/conflicts capability metadata', () => {
+    const errors = validateManifest(baseManifest({
+      provides: ['dns-authority'],
+      conflicts: ['directory-ldap'],
+    }), 'test');
+    assert.deepEqual(errors, []);
+  });
+
+  it('rejects a provides entry that is not a capability name', () => {
+    const errors = validateManifest(baseManifest({ provides: ['DNS Authority!'] }), 'test');
+    assert.ok(errors.some((e) => e.includes('provides entry')));
+  });
+
+  it('rejects duplicate provides entries', () => {
+    const errors = validateManifest(baseManifest({ provides: ['mail', 'mail'] }), 'test');
+    assert.ok(errors.some((e) => e.includes('provides entries must be unique')));
+  });
+
+  it('rejects a plugin conflicting with itself', () => {
+    const errors = validateManifest(baseManifest({ conflicts: ['example-plugin'] }), 'test');
+    assert.ok(errors.some((e) => e.includes("conflicts must not include the plugin's own id")));
+  });
+
+  it('rejects non-array conflicts', () => {
+    const errors = validateManifest(baseManifest({ conflicts: 'directory-ldap' }), 'test');
+    assert.ok(errors.some((e) => e.includes('conflicts must be an array of strings')));
+  });
 });
