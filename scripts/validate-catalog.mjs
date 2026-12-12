@@ -21,6 +21,12 @@
  *    or to a monorepo core id (core-firewall, core-nas, core-k3s,
  *    core-virt, core-vigilante); anything else fails with the id named.
  *  - Duplicate ids across the catalog fail.
+ *  - provides[] entries are capability names (^[a-z0-9-]+$, unique);
+ *    conflicts[] entries are plugin ids (same pattern, unique, never
+ *    the plugin itself). Conflicts need not resolve in this catalog:
+ *    the conflicting plugin may live in the monorepo (directory-ldap)
+ *    or another repo. Multiple plugins may provide the same
+ *    capability — that is the two-tier selection model, not an error.
  *  - source.ref, when present, must be a pinned commit SHA (40 or 64
  *    hex) — never a branch.
  *
@@ -68,6 +74,8 @@ const MANIFEST_FIELDS = new Set([
   'author',
   'defaultEnabled',
   'dependencies',
+  'provides',
+  'conflicts',
   'systemdUnits',
   'privileges',
   'ldapIntegration',
@@ -85,6 +93,7 @@ const SOURCE_FIELDS = new Set(['repo', 'url', 'ref', 'official', 'verification']
 const VERIFICATION_FIELDS = new Set(['catalogSha256', 'signatureAlgorithm', 'signingKeyFingerprint']);
 
 const ID_RE = /^[a-z0-9-]+$/;
+const CAPABILITY_RE = /^[a-z0-9-]+$/;
 const SHA256_RE = /^[0-9a-fA-F]{64}$/;
 const SHA256_TODO_RE = /^SHA256_TODO_[A-Za-z0-9_-]+$/;
 const PIN_RE = /^[0-9a-f]{40}$|^[0-9a-f]{64}$/;
@@ -230,6 +239,21 @@ function validateBundledBinary(entry, where, errors) {
   }
 }
 
+function validateCapabilityList(list, field, where, errors) {
+  if (!isStringArray(list)) {
+    fail(errors, `${where}: ${field} must be an array of strings`);
+    return;
+  }
+  for (const entry of list) {
+    if (!CAPABILITY_RE.test(entry)) {
+      fail(errors, `${where}: ${field} entry ${JSON.stringify(entry)} must match ^[a-z0-9-]+$`);
+    }
+  }
+  if (new Set(list).size !== list.length) {
+    fail(errors, `${where}: ${field} entries must be unique`);
+  }
+}
+
 function validateSource(source, where, errors) {
   if (!isPlainObject(source)) {
     fail(errors, `${where}: source must be an object`);
@@ -344,6 +368,15 @@ export function validateManifest(manifest, where) {
   if (manifest.dependencies !== undefined) {
     if (!isStringArray(manifest.dependencies)) {
       fail(errors, `${where}: dependencies must be an array of strings`);
+    }
+  }
+  if (manifest.provides !== undefined) {
+    validateCapabilityList(manifest.provides, 'provides', where, errors);
+  }
+  if (manifest.conflicts !== undefined) {
+    validateCapabilityList(manifest.conflicts, 'conflicts', where, errors);
+    if (Array.isArray(manifest.conflicts) && manifest.conflicts.includes(manifest.id)) {
+      fail(errors, `${where}: conflicts must not include the plugin's own id`);
     }
   }
   if (manifest.description !== undefined && typeof manifest.description !== 'string') {
