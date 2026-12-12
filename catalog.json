@@ -124,6 +124,55 @@
       "author": "Axonwall Core",
       "category": "extension",
       "cliBinaries": [
+        "named"
+      ],
+      "defaultEnabled": false,
+      "dependencies": [],
+      "description": "Authoritative-only BIND9 DNS for internal zones on a side port (5354), with Kea D2 dynamic updates for DHCP hostnames. Unbound stays the client-facing resolver and forwards internal zones here.",
+      "id": "dns-authority",
+      "menuEntry": {
+        "icon": "Network",
+        "path": "/services/dns-authority",
+        "title": "DNS Authority"
+      },
+      "name": "BIND9 Authoritative DNS",
+      "packages": {
+        "alpine": [
+          "bind",
+          "kea"
+        ],
+        "arch": [
+          "bind",
+          "kea"
+        ],
+        "debian": [
+          "bind9",
+          "kea-dhcp-ddns-server"
+        ]
+      },
+      "privileges": [
+        "services.dns",
+        "firewall.rules"
+      ],
+      "provides": [
+        "dns-authority"
+      ],
+      "source": {
+        "official": true,
+        "repo": "axonwall/plugins",
+        "url": "https://github.com/axonwall/plugins",
+        "verification": {}
+      },
+      "systemdUnits": [
+        "bind9",
+        "kea-dhcp-ddns-server"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "author": "Axonwall Core",
+      "category": "extension",
+      "cliBinaries": [
         "postconf",
         "rspamadm"
       ],
