@@ -174,11 +174,12 @@
       "category": "extension",
       "cliBinaries": [
         "postconf",
-        "rspamadm"
+        "rspamadm",
+        "doveconf"
       ],
       "defaultEnabled": false,
       "dependencies": [],
-      "description": "Enterprise SMTP relay and anti-spam filtering gateway powered by Postfix, Rspamd, and Redis.",
+      "description": "SMTP relay, anti-spam filtering, authenticated submission, and DKIM signing gateway powered by Postfix, Rspamd, Redis, and auth-only Dovecot. No mailboxes; stays the edge MX filter in the enterprise tier.",
       "id": "mail-gateway",
       "menuEntry": {
         "icon": "Mail",
@@ -190,22 +191,28 @@
         "alpine": [
           "postfix",
           "rspamd",
-          "redis"
+          "redis",
+          "dovecot"
         ],
         "arch": [
           "postfix",
           "rspamd",
-          "redis"
+          "redis",
+          "dovecot"
         ],
         "debian": [
           "postfix",
           "rspamd",
-          "redis-server"
+          "redis-server",
+          "dovecot-core"
         ]
       },
       "privileges": [
         "services.mail",
         "firewall.rules"
+      ],
+      "provides": [
+        "mail"
       ],
       "source": {
         "official": true,
@@ -217,9 +224,10 @@
       "systemdUnits": [
         "postfix",
         "rspamd",
-        "redis-server"
+        "redis-server",
+        "dovecot"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "author": "Axonwall Core",
